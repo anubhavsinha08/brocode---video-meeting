@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap');
+
+.bc-history {
+  min-height: 100vh;
+  background: #0c1210;
+  color: #eef2f0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Nav (shared pattern with Home/Landing) ---------- */
+.bc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bc-wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #eef2f0;
+}
+
+.bc-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #8a978f;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 4px 2px;
+  transition: color 0.15s ease;
+}
+.bc-nav-icon:hover {
+  color: #eef2f0;
+}
+
+/* ---------- Body ---------- */
+.bc-history-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 100px;
+}
+
+.bc-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a978f;
+  margin: 0 0 14px;
+}
+
+.bc-history-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  letter-spacing: -0.01em;
+  color: #eef2f0;
+  margin: 0 0 36px;
+}
+
+.bc-history-empty {
+  color: #8a978f;
+  font-size: 0.95rem;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* ---------- List ---------- */
+.bc-history-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bc-history-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bc-history-code {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #eef2f0;
+  letter-spacing: 0.01em;
+}
+
+.bc-history-when {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.bc-history-date {
+  font-size: 0.88rem;
+  color: #8a978f;
+}
+
+.bc-history-time {
+  font-size: 0.82rem;
+  color: #6f7b74;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .bc-nav { padding: 18px; }
+  .bc-history-body { padding: 40px 18px 80px; }
+  .bc-history-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .bc-history-when { gap: 8px; }
+}

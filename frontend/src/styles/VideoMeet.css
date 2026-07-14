@@ -1,0 +1,494 @@
+/* ================== Video Call — black + green ==================
+   Organized as: tokens → lobby → call shell → topbar → stage
+   (main tile / pip / grid) → chat → controls → responsive.
+   ================================================================ */
+
+:root {
+  /* Color */
+  --wa-bg: #000000;
+  --wa-panel: #0e0e0e;
+  --wa-panel-2: #1a1a1a;
+  --wa-panel-3: #242424;
+  --wa-accent: #00a884;
+  --wa-accent-glow: rgba(0, 168, 132, 0.35);
+  --wa-red: #e05a4f;
+  --wa-red-glow: rgba(224, 90, 79, 0.18);
+  --wa-text: #e9edef;
+  --wa-muted: #8a8a8a;
+  --wa-border: rgba(255, 255, 255, 0.08);
+
+  /* Spacing scale — use these instead of one-off px values */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Radius */
+  --wa-radius-sm: 8px;
+  --wa-radius-md: 10px;
+  --wa-radius-lg: 14px;
+  --wa-radius-pill: 999px;
+
+  --wa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ================== Lobby ================== */
+.wa-lobby {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(0, 168, 132, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(0, 168, 132, 0.05), transparent 40%),
+    var(--wa-bg);
+  padding: var(--sp-5);
+}
+
+.wa-lobby-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-lg);
+  color: var(--wa-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: wa-rise 0.5s var(--wa-ease) both;
+}
+@keyframes wa-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wa-lobby-title { color: var(--wa-text); font-weight: 700; letter-spacing: -0.01em; }
+.wa-lobby-sub { color: var(--wa-muted); font-size: 0.9rem; }
+
+.wa-logo-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--wa-accent), #017a5f);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px var(--wa-accent-glow);
+}
+
+.wa-lobby-card .MuiOutlinedInput-root { background: transparent; border-radius: var(--wa-radius-sm); }
+.wa-lobby-card .MuiOutlinedInput-input,
+.wa-lobby-card .MuiInputLabel-root { color: var(--wa-text) !important; }
+.wa-lobby-card .MuiOutlinedInput-notchedOutline { border-color: var(--wa-border) !important; transition: border-color 0.2s var(--wa-ease); }
+.wa-lobby-card .Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--wa-accent) !important; }
+
+.wa-btn-primary {
+  background-color: var(--wa-accent) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--wa-radius-sm);
+  box-shadow: none !important;
+  transition: filter 0.15s var(--wa-ease), transform 0.15s var(--wa-ease), opacity 0.15s var(--wa-ease);
+}
+.wa-btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.wa-btn-primary:active { transform: translateY(0); filter: brightness(0.96); }
+.wa-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.wa-preview { position: relative; }
+.wa-preview video {
+  width: 100%;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  background: #000; border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-sm);
+  display: block;
+}
+.wa-preview-label {
+  position: absolute; left: var(--sp-2); bottom: var(--sp-2);
+  padding: 2px var(--sp-2);
+  font-size: 12px; color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+}
+
+/* ================== Call shell ================== */
+.wa-call-wrapper {
+  position: fixed; inset: 0;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* ================== Top bar ================== */
+.wa-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--wa-panel);
+  border-bottom: 1px solid var(--wa-border);
+  z-index: 5;
+}
+.wa-topbar-identity { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.wa-topbar-text { min-width: 0; }
+
+.wa-avatar {
+  flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--wa-accent), #017a5f);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; letter-spacing: -0.01em;
+}
+.wa-topbar-title {
+  font-weight: 600; line-height: 1.2; letter-spacing: -0.005em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wa-topbar-sub {
+  display: flex; align-items: center; gap: var(--sp-1);
+  font-size: 0.78rem; color: var(--wa-muted);
+}
+.wa-live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--wa-accent);
+  box-shadow: 0 0 0 0 var(--wa-accent-glow);
+  animation: wa-pulse 2s ease-out infinite;
+}
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--wa-accent-glow); }
+  70%  { box-shadow: 0 0 0 6px rgba(0, 168, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 168, 132, 0); }
+}
+
+.wa-badge-people {
+  flex: none;
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--wa-panel-2);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-pill);
+  font-size: 0.8rem; color: var(--wa-text);
+}
+
+/* ================== Video stage ================== */
+/* NOTE: no padding on .wa-stage itself — .wa-main-tile / .wa-equal-grid use
+   `inset: 0`, which is relative to the padding box; padding here would
+   shrink them in from every edge instead. */
+.wa-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background: var(--wa-bg);
+  overflow: hidden;
+}
+
+/* -- Main tile: whoever is focused (1-on-1, or pinned) -- */
+.wa-main-tile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wa-panel);
+  animation: wa-fade 0.25s var(--wa-ease) both;
+}
+@keyframes wa-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.wa-main-tile video {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* -- PiP stack: small tappable tiles, WhatsApp-style -- */
+.wa-pip-stack {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  z-index: 5;
+}
+.wa-pip-tile {
+  position: relative;
+  width: 110px;
+  height: 150px;
+  padding: 0;
+  border-radius: var(--wa-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--wa-border);
+  background: var(--wa-panel);
+  transition: border-color 0.2s var(--wa-ease), transform 0.15s var(--wa-ease), box-shadow 0.2s var(--wa-ease);
+}
+.wa-pip-tile:hover {
+  border-color: var(--wa-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.wa-pip-tile:active { transform: translateY(0) scale(0.98); }
+.wa-pip-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* -- Name label, shared by main / pip / grid tiles -- */
+.wa-tile-name {
+  position: absolute;
+  left: var(--sp-2);
+  bottom: var(--sp-2);
+  padding: 2px var(--sp-2);
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* -- Equal grid: 3+ participants, nobody pinned -- */
+.wa-equal-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+}
+
+/* Column/row counts tuned per participant count so tiles stay roughly
+   equal and readable instead of one long strip. */
+.wa-equal-grid.participants-3,
+.wa-equal-grid.participants-4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+.wa-equal-grid.participants-5,
+.wa-equal-grid.participants-6 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+.wa-equal-grid.participants-7,
+.wa-equal-grid.participants-8,
+.wa-equal-grid.participants-9 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+/* Fallback for anything bigger: auto-fit equal tiles. */
+.wa-equal-grid:not(.participants-3):not(.participants-4):not(.participants-5)
+:not(.participants-6):not(.participants-7):not(.participants-8):not(.participants-9) {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.wa-grid-tile {
+  position: relative;
+  border-radius: var(--wa-radius-md);
+  overflow: hidden;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s var(--wa-ease);
+}
+.wa-grid-tile:hover { border-color: rgba(0, 168, 132, 0.4); }
+.wa-grid-tile video {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ================== Chat panel ================== */
+.wa-chat-panel {
+  position: absolute;
+  top: 60px; right: var(--sp-3); bottom: 100px;
+  width: 340px; max-width: 92vw;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-border);
+  border-radius: var(--wa-radius-lg);
+  display: flex; flex-direction: column;
+  overflow: hidden; z-index: 10;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: wa-slide-in 0.22s var(--wa-ease) both;
+}
+@keyframes wa-slide-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wa-chat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--wa-panel-2);
+  border-bottom: 1px solid var(--wa-border);
+}
+.wa-chat-title { font-weight: 600; font-size: 0.95rem; }
+
+.wa-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  color: #fff;
+  background: transparent;
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s var(--wa-ease);
+}
+.wa-icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+.wa-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--wa-bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.wa-chat-body::-webkit-scrollbar { width: 6px; }
+.wa-chat-body::-webkit-scrollbar-thumb { background: var(--wa-panel-2); border-radius: 6px; }
+
+.wa-chat-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--wa-muted);
+  font-size: 0.85rem;
+}
+
+.wa-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 85%;
+  animation: wa-fade 0.2s var(--wa-ease) both;
+}
+/* Your own messages align right and use the accent color, so the
+   conversation reads left/right like a normal chat thread. */
+.wa-msg-own { align-self: flex-end; align-items: flex-end; }
+
+.wa-msg-sender { font-size: 0.72rem; color: var(--wa-accent); margin-bottom: 2px; font-weight: 500; }
+.wa-msg-bubble {
+  background: var(--wa-panel-2);
+  color: var(--wa-text);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--wa-radius-md) var(--wa-radius-md) var(--wa-radius-md) 2px;
+  word-wrap: break-word;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.wa-msg-own .wa-msg-bubble {
+  background: var(--wa-accent);
+  color: #fff;
+  border-radius: var(--wa-radius-md) var(--wa-radius-md) 2px var(--wa-radius-md);
+}
+
+.wa-chat-input {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--wa-panel-2);
+  border-top: 1px solid var(--wa-border);
+}
+.wa-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 var(--sp-3);
+  background-color: var(--wa-panel) !important;
+  color: var(--wa-text) !important;
+  border: 1px solid var(--wa-border) !important;
+  border-radius: var(--wa-radius-pill);
+  outline: none;
+  transition: border-color 0.15s var(--wa-ease);
+}
+.wa-input::placeholder { color: var(--wa-muted); opacity: 1; }
+.wa-input:focus { border-color: var(--wa-accent) !important; }
+
+.wa-btn-send {
+  flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background-color: var(--wa-accent);
+  color: #fff;
+  border: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: filter 0.15s var(--wa-ease), transform 0.12s var(--wa-ease), opacity 0.15s var(--wa-ease);
+}
+.wa-btn-send:hover { filter: brightness(1.08); }
+.wa-btn-send:active { transform: scale(0.92); }
+.wa-btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ================== Controls bar ================== */
+/* Two groups: everyday controls (mic/camera/share/chat) on the left,
+   a divider, then the destructive end-call action kept visually apart. */
+.wa-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--wa-panel);
+  border-top: 1px solid var(--wa-border);
+  z-index: 5;
+}
+.wa-controls-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.wa-controls-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--wa-border);
+}
+
+.wa-ctrl-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: none; color: #fff;
+  background: var(--wa-panel-2);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s var(--wa-ease), transform 0.12s var(--wa-ease), box-shadow 0.15s var(--wa-ease);
+}
+.wa-ctrl-btn:hover { background: var(--wa-panel-3); transform: translateY(-2px); }
+.wa-ctrl-btn:active { transform: translateY(0) scale(0.94); }
+.wa-ctrl-btn.off { background: var(--wa-red-glow); color: #ff8a80; }
+.wa-ctrl-btn.off:hover { background: rgba(224, 90, 79, 0.28); }
+.wa-ctrl-btn.active { background: var(--wa-accent); color: #fff; box-shadow: 0 0 0 4px var(--wa-accent-glow); }
+.wa-ctrl-btn.end {
+  width: 60px;
+  background: var(--wa-red);
+}
+.wa-ctrl-btn.end:hover { background: #c94c42; }
+
+/* Visible keyboard focus across every interactive element */
+.wa-ctrl-btn:focus-visible,
+.wa-btn-send:focus-visible,
+.wa-btn-primary:focus-visible,
+.wa-icon-btn:focus-visible,
+.wa-pip-tile:focus-visible,
+.wa-input:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 576px) {
+  .wa-controls { gap: var(--sp-3); padding: var(--sp-3); }
+  .wa-ctrl-btn { width: 46px; height: 46px; }
+  .wa-ctrl-btn.end { width: 54px; }
+  .wa-chat-panel { right: var(--sp-2); left: var(--sp-2); width: auto; }
+}
+
+@media (max-width: 480px) {
+  .wa-pip-tile { width: 80px; height: 110px; }
+  .wa-topbar-title { max-width: 140px; }
+}

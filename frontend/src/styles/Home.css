@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap');
+
+.bc-home {
+  min-height: 100vh;
+  background: #0c1210;
+  color: #eef2f0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Nav ---------- */
+.bc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bc-wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #eef2f0;
+}
+
+.bc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.bc-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #8a978f;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 4px 2px;
+  transition: color 0.15s ease;
+}
+.bc-nav-icon:hover {
+  color: #eef2f0;
+}
+
+/* ---------- Hero ---------- */
+.bc-home-hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.bc-home-left {
+  max-width: 460px;
+}
+
+.bc-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a978f;
+  margin: 0 0 18px;
+}
+
+.bc-home-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #eef2f0;
+  margin: 0 0 32px;
+}
+
+.bc-join-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.bc-join-row .MuiTextField-root {
+  flex: 1;
+}
+
+.bc-home-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-home-image {
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .bc-home-hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 48px 20px;
+    gap: 40px;
+  }
+  .bc-home-left {
+    max-width: none;
+  }
+  .bc-eyebrow {
+    text-align: center;
+  }
+  .bc-join-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bc-home-image {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bc-nav { padding: 18px; }
+  .bc-nav-links { gap: 14px; }
+}

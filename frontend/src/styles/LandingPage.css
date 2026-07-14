@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380;9..144,500&family=Inter:wght@400;500&display=swap');
+
+/* ---------- Tokens ---------- */
+.bc-page {
+  --bc-ink: #0c1210;
+  --bc-paper: #eef2f0;
+  --bc-muted: #8a978f;
+  --bc-accent: #00a884;
+  --bc-accent-soft: #bfe3d8;
+  --bc-line: rgba(255, 255, 255, 0.09);
+
+  min-height: 100vh;
+  background: var(--bc-ink);
+  color: var(--bc-paper);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Nav ---------- */
+.bc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+.bc-wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--bc-paper);
+  text-decoration: none;
+}
+
+.bc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.92rem;
+}
+
+.bc-nav-links span {
+  color: var(--bc-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.bc-nav-links span:hover {
+  color: var(--bc-paper);
+}
+
+/* ---------- Buttons ---------- */
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.bc-btn-primary {
+  background: var(--bc-accent);
+  color: #06120e;
+}
+.bc-btn-primary:hover {
+  opacity: 0.88;
+  color: #06120e;
+}
+
+.bc-btn-ghost {
+  background: transparent;
+  border-color: var(--bc-line);
+  color: var(--bc-paper);
+}
+.bc-btn-ghost:hover {
+  border-color: var(--bc-accent-soft);
+}
+
+.bc-btn-ghost-sm {
+  background: transparent;
+  border-color: var(--bc-line);
+  color: var(--bc-paper);
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+.bc-btn-ghost-sm:hover {
+  border-color: var(--bc-accent-soft);
+}
+
+.bc-btn:focus-visible {
+  outline: 2px solid var(--bc-accent-soft);
+  outline-offset: 2px;
+}
+
+/* ---------- Hero ---------- */
+.bc-hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  text-align: center;
+}
+
+.bc-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bc-muted);
+  margin-bottom: 20px;
+}
+
+.bc-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--bc-paper);
+  margin: 0 0 22px;
+}
+
+.bc-sub {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--bc-muted);
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+.bc-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+/* Signature element: a quiet waveform standing in for "this is a calling
+   app" — grounded in the subject rather than a decorative screenshot. */
+.bc-waveform {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 56px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.bc-waveform span {
+  display: block;
+  width: 3px;
+  height: var(--h);
+  background: var(--bc-line);
+  border-radius: 2px;
+  animation: bc-pulse 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.045s);
+}
+
+@keyframes bc-pulse {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.86); }
+  50% { opacity: 1; transform: scaleY(1); background: var(--bc-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-waveform span { animation: none; opacity: 0.7; }
+}
+
+/* ---------- Features ---------- */
+.bc-features {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+  border-top: 1px solid var(--bc-line);
+}
+
+.bc-feature-row {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--bc-line);
+}
+
+.bc-feature-row h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--bc-paper);
+  margin: 0 0 6px;
+}
+
+.bc-feature-row p {
+  font-size: 0.95rem;
+  color: var(--bc-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ---------- Footer ---------- */
+.bc-footer {
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 0.82rem;
+  color: var(--bc-muted);
+  border-top: 1px solid var(--bc-line);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .bc-nav { padding: 20px; }
+  .bc-nav-links { gap: 16px; font-size: 0.85rem; }
+  .bc-hero { padding: 44px 20px 72px; }
+  .bc-cta-row { gap: 10px; }
+  .bc-btn { width: 100%; }
+  .bc-cta-row { flex-direction: column; }
+}
